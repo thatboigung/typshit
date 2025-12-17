@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ShoppingBag, Menu as MenuIcon, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [location, setLocation] = useLocation();
 
   // Handle scroll effect for navbar
   useEffect(() => {
@@ -17,12 +18,13 @@ export default function Navbar() {
   }, []);
 
   const menuItems = [
-    { label: "New Arrivals", href: "#" },
-    { label: "Shop All", href: "#" },
-    { label: "Tops", href: "#categories" },
-    { label: "Bottoms", href: "#categories" },
-    { label: "Footwear", href: "#categories" },
-    { label: "Accessories", href: "#categories" },
+    { label: "New Arrivals", href: "/" },
+    { label: "Shop All", href: "/" },
+    { label: "Tops", href: "/category/tops" },
+    { label: "Hoodies", href: "/category/hoodies" },
+    { label: "Bottoms", href: "/category/bottoms" },
+    { label: "Footwear", href: "/category/footwear" },
+    { label: "Accessories", href: "/category/accessories" },
   ];
 
   return (
@@ -94,9 +96,11 @@ export default function Navbar() {
                     className="group"
                   >
                     <a 
-                      href={item.href} 
-                      className="flex items-center gap-4 font-display text-5xl md:text-8xl font-black uppercase tracking-tighter hover:text-gray-400 transition-colors"
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => {
+                        setLocation(item.href);
+                        setIsOpen(false);
+                      }}
+                      className="flex items-center gap-4 font-display text-5xl md:text-8xl font-black uppercase tracking-tighter hover:text-gray-400 transition-colors cursor-pointer"
                     >
                       {item.label}
                       <ArrowRight className="w-8 h-8 md:w-16 md:h-16 opacity-0 -translate-x-10 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500" />

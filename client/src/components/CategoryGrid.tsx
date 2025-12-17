@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import hoodieImg from "@assets/generated_images/oversized_hoodie_front_view_studio.png";
 import topsImg from "@assets/generated_images/oversized_black_t-shirt.png";
 import bottomsImg from "@assets/generated_images/streetwear_model_walking_in_baggy_jeans.png";
@@ -33,34 +34,35 @@ export default function CategoryGrid() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto min-h-[800px]">
           {categories.map((cat, index) => (
-            <motion.div
-              key={cat.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className={`relative group overflow-hidden cursor-pointer bg-zinc-900 ${cat.colSpan} min-h-[400px]`}
-            >
-              <div className="absolute inset-0 z-0">
-                <img 
-                  src={cat.image} 
-                  alt={cat.name} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
-                />
-              </div>
-              
-              <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12 z-10">
-                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter text-white mix-blend-overlay group-hover:mix-blend-normal transition-all">
-                    {cat.name}
-                  </h3>
-                  <div className="h-0.5 w-0 group-hover:w-full bg-white mt-4 transition-all duration-500 ease-out" />
-                  <p className="font-sans text-xs tracking-widest uppercase mt-4 opacity-0 group-hover:opacity-100 transition-opacity delay-100">
-                    Explore Collection →
-                  </p>
+            <Link key={cat.id} href={`/category/${cat.name.toLowerCase()}`}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className={`relative group overflow-hidden cursor-pointer bg-zinc-900 ${cat.colSpan} min-h-[400px]`}
+              >
+                <div className="absolute inset-0 z-0">
+                  <img 
+                    src={cat.image} 
+                    alt={cat.name} 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                  />
                 </div>
-              </div>
-            </motion.div>
+                
+                <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12 z-10">
+                  <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <h3 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter text-white mix-blend-overlay group-hover:mix-blend-normal transition-all">
+                      {cat.name}
+                    </h3>
+                    <div className="h-0.5 w-0 group-hover:w-full bg-white mt-4 transition-all duration-500 ease-out" />
+                    <p className="font-sans text-xs tracking-widest uppercase mt-4 opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                      Explore Collection →
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </Link>
           ))}
         </div>
       </div>
