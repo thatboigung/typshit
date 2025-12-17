@@ -1,14 +1,16 @@
 import { motion } from "framer-motion";
-import topsImg from "@assets/generated_images/oversized_hoodie_back_view.png";
+import hoodieImg from "@assets/generated_images/oversized_hoodie_front_view_studio.png";
+import topsImg from "@assets/generated_images/oversized_black_t-shirt.png";
 import bottomsImg from "@assets/generated_images/streetwear_model_walking_in_baggy_jeans.png";
 import footwearImg from "@assets/generated_images/futuristic_sneakers_on_feet.png";
 import accessoriesImg from "@assets/generated_images/silver_chrome_accessories.png";
 
 const categories = [
-  { id: 1, name: "Tops", image: topsImg, colSpan: "md:col-span-2" },
-  { id: 2, name: "Bottoms", image: bottomsImg, colSpan: "md:col-span-1" },
-  { id: 3, name: "Footwear", image: footwearImg, colSpan: "md:col-span-1" },
-  { id: 4, name: "Accessories", image: accessoriesImg, colSpan: "md:col-span-2" },
+  { id: 1, name: "Hoodies", image: hoodieImg, colSpan: "md:col-span-2" },
+  { id: 2, name: "Tops", image: topsImg, colSpan: "md:col-span-1" },
+  { id: 3, name: "Bottoms", image: bottomsImg, colSpan: "md:col-span-1" },
+  { id: 4, name: "Footwear", image: footwearImg, colSpan: "md:col-span-1" },
+  { id: 5, name: "Accessories", image: accessoriesImg, colSpan: "md:col-span-1" },
 ];
 
 export default function CategoryGrid() {
@@ -29,7 +31,7 @@ export default function CategoryGrid() {
           </span>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-[1200px] md:h-[800px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto min-h-[800px]">
           {categories.map((cat, index) => (
             <motion.div
               key={cat.id}
@@ -37,7 +39,7 @@ export default function CategoryGrid() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className={`relative group overflow-hidden cursor-pointer bg-zinc-900 ${cat.colSpan}`}
+              className={`relative group overflow-hidden cursor-pointer bg-zinc-900 ${cat.colSpan} min-h-[400px]`}
             >
               <div className="absolute inset-0 z-0">
                 <img 
