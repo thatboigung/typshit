@@ -7,11 +7,36 @@ import footwearImg from "@assets/generated_images/futuristic_sneakers_on_feet.pn
 import accessoriesImg from "@assets/generated_images/silver_chrome_accessories.png";
 
 const categories = [
-  { id: 1, name: "Hoodies", image: hoodieImg, colSpan: "md:col-span-2" },
-  { id: 2, name: "Tops", image: topsImg, colSpan: "md:col-span-1" },
-  { id: 3, name: "Bottoms", image: bottomsImg, colSpan: "md:col-span-1" },
-  { id: 4, name: "Footwear", image: footwearImg, colSpan: "md:col-span-1" },
-  { id: 5, name: "Accessories", image: accessoriesImg, colSpan: "md:col-span-1" },
+  { 
+    id: 1, 
+    name: "Hoodies", 
+    image: hoodieImg, 
+    className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto" 
+  },
+  { 
+    id: 2, 
+    name: "Tops", 
+    image: topsImg, 
+    className: "md:col-span-1 md:row-span-1 aspect-square" 
+  },
+  { 
+    id: 3, 
+    name: "Bottoms", 
+    image: bottomsImg, 
+    className: "md:col-span-1 md:row-span-1 aspect-square" 
+  },
+  { 
+    id: 4, 
+    name: "Footwear", 
+    image: footwearImg, 
+    className: "md:col-span-1 md:row-span-1 aspect-square" 
+  },
+  { 
+    id: 5, 
+    name: "Accessories", 
+    image: accessoriesImg, 
+    className: "md:col-span-1 md:row-span-1 aspect-square" 
+  },
 ];
 
 export default function CategoryGrid() {
@@ -32,7 +57,7 @@ export default function CategoryGrid() {
           </span>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto min-h-[800px]">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {categories.map((cat, index) => (
             <Link key={cat.id} href={`/category/${cat.name.toLowerCase()}`}>
               <motion.div
@@ -40,7 +65,7 @@ export default function CategoryGrid() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`relative group overflow-hidden cursor-pointer bg-zinc-900 ${cat.colSpan} min-h-[400px]`}
+                className={`relative group overflow-hidden cursor-pointer bg-zinc-900 ${cat.className}`}
               >
                 <div className="absolute inset-0 z-0">
                   <img 
@@ -50,14 +75,14 @@ export default function CategoryGrid() {
                   />
                 </div>
                 
-                <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12 z-10">
+                <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-10 z-10">
                   <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <h3 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter text-white mix-blend-overlay group-hover:mix-blend-normal transition-all">
+                    <h3 className="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter text-white mix-blend-overlay group-hover:mix-blend-normal transition-all">
                       {cat.name}
                     </h3>
                     <div className="h-0.5 w-0 group-hover:w-full bg-white mt-4 transition-all duration-500 ease-out" />
                     <p className="font-sans text-xs tracking-widest uppercase mt-4 opacity-0 group-hover:opacity-100 transition-opacity delay-100">
-                      Explore Collection →
+                      View Products →
                     </p>
                   </div>
                 </div>
