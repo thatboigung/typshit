@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProductGrid from "@/components/ProductGrid";
+import CategoryGrid from "@/components/CategoryGrid";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -9,6 +10,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        
+        <CategoryGrid />
+        
         <ProductGrid />
         
         {/* Marquee Section */}
@@ -24,7 +28,7 @@ export default function Home() {
             <div className="max-w-2xl">
                 <h2 className="font-display text-5xl md:text-7xl font-black uppercase mb-8">Join the Cult</h2>
                 <p className="font-sans text-gray-400 mb-10">Get early access to drops, exclusive pieces, and secret sales.</p>
-                <div className="flex gap-0">
+                <div className="flex flex-col md:flex-row gap-0">
                     <input 
                         type="email" 
                         placeholder="ENTER EMAIL" 
